@@ -18,6 +18,7 @@
   font-weight: 700;
   letter-spacing: 0.015em;
   text-decoration: none;
+  margin-bottom: 1.5rem;
 }
 
 .site-brand__camera {
@@ -64,13 +65,13 @@
   min-width: 4.375rem;
   min-height: 2.375rem;
   margin-top: 0.875rem;
-  padding: 0.4rem 0.75rem;
+  padding: 0.5rem 1.25rem;
   border: 1px solid var(--color-ink);
   border-radius: 0;
   color: var(--color-ink);
   background: var(--color-paper);
   font-family: var(--font-handwritten);
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
   transition: background-color 120ms ease, color 120ms ease;
@@ -91,7 +92,7 @@
   min-height: 100vh;
   align-items: center;
   flex-direction: column;
-  padding: 8rem 1rem 2.875rem;
+  padding: 10rem 1rem 2.875rem;
 }
 
 .strip-selection__title {
@@ -128,7 +129,7 @@
 }
 
 .strip-carousel__preview {
-  height: min(59vh, 28.3125rem);
+  height: 34rem;
   aspect-ratio: 507 / 2644;
   background: var(--color-strip-preview);
 }
@@ -153,12 +154,12 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0 0.625rem;
+  padding: 0.5rem 1.25rem;
   border: 1px solid var(--color-ink);
   border-radius: 0;
   color: var(--color-ink);
   background: var(--color-paper);
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
 }
@@ -193,8 +194,8 @@
 
 .filter-option {
   display: flex;
-  width: 7.625rem;
-  height: 9.375rem;
+  width: 11.125rem;
+  height: 12.75rem;
   align-items: center;
   flex: 0 0 auto;
   flex-direction: column;
@@ -218,8 +219,8 @@
 
 .filter-option__image {
   display: block;
-  width: 6.5rem;
-  height: 6.5rem;
+  width: 10rem;
+  height: 10rem;
   flex: 0 0 auto;
   object-fit: cover;
 }
@@ -262,8 +263,8 @@
 
 .camera-preview {
   position: relative;
-  width: 14.625rem;
-  height: 19.625rem;
+  width: 24.625rem;
+  height: 29.625rem;
   margin-top: 3.25rem;
   overflow: hidden;
   border: 4px solid var(--color-ink);
@@ -301,7 +302,7 @@
   display: grid;
   place-items: center;
   color: var(--color-paper);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-handwritten);
   font-size: 4.5rem;
   font-weight: 700;
   line-height: 1;
@@ -377,7 +378,7 @@
 
 .captured-strip {
   position: relative;
-  width: min(5.4375rem, 24vw);
+  width: min(7.4375rem, 24vw);
   overflow: hidden;
   margin-top: 1.0625rem;
 }
@@ -490,11 +491,31 @@
   }
 
   .captured-strip {
-    width: min(5.4375rem, 24vw);
+    width: min(7.4375rem, 24vw);
   }
 
   .strip-carousel {
     column-gap: clamp(2.5rem, 15vw, 4.5rem);
+  }
+}
+
+@media (min-width: 521px) and (max-width: 700px) {
+  .filter-options {
+    width: 100%;
+    gap: clamp(0.5rem, 3vw, 1.25rem);
+  }
+
+  .filter-option {
+    width: min(28vw, 11.125rem);
+    height: auto;
+    aspect-ratio: 178 / 204;
+    padding: 0.375rem;
+  }
+
+  .filter-option__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
   }
 }
 

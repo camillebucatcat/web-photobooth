@@ -1,13 +1,14 @@
 :root {
   font-family: var(--font-handwritten);
+  font-size: 16px;
   color: var(--color-ink);
   background: var(--color-paper);
-  font-synthesis: none;
+  font-synthesis: weight;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --font-handwritten: "Chalkboard", "Comic Sans MS", "Comic Neue", cursive;
+  --font-handwritten: "Jua", sans-serif;
   --color-ink: #242424;
   --color-paper: #fff;
   --color-camera-stage: #777;
