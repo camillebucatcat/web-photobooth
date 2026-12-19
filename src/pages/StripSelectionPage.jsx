@@ -8,7 +8,10 @@ function StripSelectionPage({
   onNext,
 }) {
   return (
-    <main className="strip-selection" aria-labelledby="strip-selection-title">
+    <main
+      className="filter-selection filter-selection--strip"
+      aria-labelledby="strip-selection-title"
+    >
       <h1 className="strip-selection__title" id="strip-selection-title">
         choose your layout
       </h1>

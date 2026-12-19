@@ -48,8 +48,8 @@
 
 .welcome-section__portrait {
   display: block;
-  width: 6.25rem;
-  height: 8.125rem;
+  width: 10.25rem;
+  height: 11.125rem;
   flex: 0 0 auto;
   object-fit: contain;
 }
@@ -105,15 +105,21 @@
   margin-top: 0.875rem;
 }
 
-.strip-selection {
+.filter-selection {
   display: flex;
   min-height: 100vh;
   align-items: center;
   flex-direction: column;
-  padding: 10rem 1rem 2.875rem;
+  padding: 8rem 1rem 2.875rem;
 }
 
-.strip-selection__title {
+.filter-selection--strip {
+  padding-block-start: 10rem;
+}
+
+.strip-selection__title,
+.filter-selection__title,
+.capture-page__title {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
@@ -126,12 +132,16 @@
   grid-template-columns: 2rem auto 2rem;
   align-items: center;
   column-gap: 4.5625rem;
-  margin-top: 2.0625rem;
 }
 
 .strip-carousel__arrow {
   display: grid;
   place-items: center;
+}
+
+.strip-carousel,
+.filter-options {
+  margin-top: 2.0625rem;
 }
 
 .strip-carousel__preview {
@@ -153,27 +163,10 @@
   margin-top: 2.625rem;
 }
 
-.filter-selection {
-  display: flex;
-  min-height: 100vh;
-  align-items: center;
-  flex-direction: column;
-  padding: 8rem 1rem 2.875rem;
-}
-
-.filter-selection__title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.4;
-  text-align: center;
-}
-
 .filter-options {
   display: flex;
   justify-content: center;
   gap: 2.3125rem;
-  margin-top: 2.0625rem;
 }
 
 .filter-option {
@@ -185,9 +178,6 @@
   flex-direction: column;
   padding: 0.5rem;
   border: 1px solid transparent;
-  border-radius: 0;
-  color: var(--color-ink);
-  background: var(--color-paper);
 }
 
 .filter-option:hover,
@@ -201,10 +191,6 @@
   height: 10rem;
   flex: 0 0 auto;
   object-fit: cover;
-}
-
-.filter-option__image--none {
-  filter: none;
 }
 
 .filter-option__image--black-and-white {
@@ -221,22 +207,6 @@
   font-weight: 500;
   line-height: 0.875rem;
   white-space: nowrap;
-}
-
-.capture-page {
-  display: flex;
-  min-height: 100vh;
-  align-items: center;
-  flex-direction: column;
-  padding: 8rem 1rem 2.875rem;
-}
-
-.capture-page__title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.4;
-  text-align: center;
 }
 
 .camera-preview {
@@ -289,10 +259,6 @@
   }
 }
 
-.camera-preview__media--none {
-  filter: none;
-}
-
 .camera-preview__media--black-and-white {
   filter: grayscale(1);
 }
@@ -336,7 +302,6 @@
 
 .capture-controls__button {
   width: 4.8125rem;
-  height: 2.375rem;
   padding: 0 0.5rem;
   font-size: 0.75rem;
 }
@@ -432,18 +397,14 @@
     max-width: 21rem;
   }
 
-  .strip-selection {
-    padding-block-start: 7rem;
-    padding-inline: 0.75rem;
-  }
-
-  .strip-selection__title {
-    font-size: 1.15rem;
-  }
-
   .filter-selection {
     padding-block-start: 7rem;
     padding-inline: 0.75rem;
+  }
+
+  .strip-selection__title,
+  .capture-page__title {
+    font-size: 1.15rem;
   }
 
   .filter-selection__title {
@@ -463,15 +424,6 @@
     font-size: clamp(0.6rem, 3vw, 0.75rem);
   }
 
-  .capture-page {
-    padding-block-start: 7rem;
-    padding-inline: 0.75rem;
-  }
-
-  .capture-page__title {
-    font-size: 1.15rem;
-  }
-
   .camera-preview {
     width: min(14.625rem, 72vw);
     height: auto;
@@ -483,7 +435,7 @@
     margin-top: 2.5rem;
   }
 
-  .capture-page--complete .capture-controls {
+  .filter-selection--complete .capture-controls {
     margin-top: 1.4375rem;
   }
 
@@ -493,7 +445,8 @@
 }
 
 @media (max-height: 700px) {
-  .strip-selection {
+  .filter-selection--strip,
+  .filter-selection--capture {
     padding-block: 6rem 1.5rem;
   }
 
@@ -505,10 +458,6 @@
     margin-top: 1.5rem;
   }
 
-  .capture-page {
-    padding-block: 6rem 1.5rem;
-  }
-
   .camera-preview {
     margin-top: 2rem;
   }
@@ -517,7 +466,7 @@
     margin-top: 2rem;
   }
 
-  .capture-page--complete {
+  .filter-selection--complete {
     padding-block-start: 8rem;
   }
 }

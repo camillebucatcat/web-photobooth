@@ -300,7 +300,9 @@ function CapturePage({ filter, stripDesign, onBack }) {
 
   return (
     <main
-      className={`capture-page${isComplete ? ' capture-page--complete' : ''}`}
+      className={`filter-selection filter-selection--capture${
+        isComplete ? ' filter-selection--complete' : ''
+      }`}
       aria-labelledby={isComplete ? undefined : 'capture-title'}
       aria-label={isComplete ? 'Completed photo strip' : undefined}
     >
