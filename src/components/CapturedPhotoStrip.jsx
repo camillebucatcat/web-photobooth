@@ -1,7 +1,18 @@
+import { useEffect, useRef } from 'react'
 import { Sparkle } from '@phosphor-icons/react'
 import { STRIP_PHOTO_SLOTS, STRIP_SIZE } from '../utils/stripDesigns.js'
+import { playPrintingSound } from '../utils/soundEffects.js'
 
 function CapturedPhotoStrip({ photos, design }) {
+  const printingSoundPlayedRef = useRef(false)
+
+  useEffect(() => {
+    if (printingSoundPlayedRef.current) return
+
+    printingSoundPlayedRef.current = true
+    playPrintingSound()
+  }, [])
+
   return (
     <figure className="captured-result">
       <Sparkle

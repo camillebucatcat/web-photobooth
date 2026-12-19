@@ -3,6 +3,11 @@ import CameraPreview from '../components/CameraPreview.jsx'
 import CaptureControls from '../components/CaptureControls.jsx'
 import CapturedPhotoStrip from '../components/CapturedPhotoStrip.jsx'
 import { STRIP_PHOTO_SLOTS, STRIP_SIZE } from '../utils/stripDesigns.js'
+import {
+  playCameraShutter,
+  playCountdownBeep,
+  unlockAudio,
+} from '../utils/soundEffects.js'
 
 const COUNTDOWN_SECONDS = 5
 const PHOTO_COUNT = 4
@@ -110,6 +115,7 @@ function CapturePage({ filter, stripDesign, onBack }) {
         ...photosRef.current,
         canvas.toDataURL('image/jpeg', 0.92),
       ]
+      playCameraShutter()
       photosRef.current = nextPhotos
       setPhotos(nextPhotos)
       setFlashVisible(true)
@@ -214,9 +220,14 @@ function CapturePage({ filter, stripDesign, onBack }) {
     return () => window.clearInterval(timerId)
   }, [countdown, capturePhoto])
 
+  useEffect(() => {
+    if (countdown !== null) playCountdownBeep()
+  }, [countdown])
+
   function startSession() {
     if (cameraStatus !== 'ready' || sessionActive) return
 
+    unlockAudio()
     window.clearTimeout(nextShotTimeoutRef.current)
     window.clearTimeout(flashTimeoutRef.current)
     window.clearTimeout(completionTimeoutRef.current)
