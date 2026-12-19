@@ -5,6 +5,7 @@ function CameraPreview({
   captureError,
   countdown,
   filter,
+  flashVisible = false,
   hidden = false,
 }) {
   const mediaClassName = `camera-preview__media camera-preview__media--${filter}`
@@ -24,6 +25,9 @@ function CameraPreview({
         playsInline
         aria-hidden="true"
       />
+      {flashVisible && (
+        <div className="camera-preview__flash" aria-hidden="true" />
+      )}
       {cameraStatus === 'loading' && (
         <p className="camera-preview__message">starting camera…</p>
       )}

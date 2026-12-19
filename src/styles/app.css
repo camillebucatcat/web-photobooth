@@ -284,6 +284,33 @@
   transform: scaleX(-1);
 }
 
+.camera-preview__flash {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--color-paper);
+  animation: camera-preview-flash 400ms ease-out both;
+  pointer-events: none;
+}
+
+@keyframes camera-preview-flash {
+  0% {
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.9;
+  }
+
+  38% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
 .camera-preview__media--none {
   filter: none;
 }
@@ -298,6 +325,7 @@
 
 .camera-preview__countdown {
   position: absolute;
+  z-index: 2;
   inset: 0;
   display: grid;
   place-items: center;
@@ -310,6 +338,7 @@
 
 .camera-preview__message {
   position: absolute;
+  z-index: 2;
   inset: 0;
   display: grid;
   place-items: center;

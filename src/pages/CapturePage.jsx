@@ -6,6 +6,8 @@ import { STRIP_PHOTO_SLOTS, STRIP_SIZE } from '../utils/stripDesigns.js'
 
 const COUNTDOWN_SECONDS = 5
 const PHOTO_COUNT = 4
+const FLASH_DURATION_MS = 400
+const COMPLETION_DELAY_MS = 450
 
 const photoFilters = {
   none: 'none',
@@ -64,11 +66,14 @@ function CapturePage({ filter, stripDesign, onBack }) {
   const photosRef = useRef([])
   const countdownDeadlineRef = useRef(0)
   const nextShotTimeoutRef = useRef(null)
+  const flashTimeoutRef = useRef(null)
+  const completionTimeoutRef = useRef(null)
   const [cameraStatus, setCameraStatus] = useState('loading')
   const [cameraError, setCameraError] = useState('')
   const [captureError, setCaptureError] = useState('')
   const [downloadError, setDownloadError] = useState('')
   const [countdown, setCountdown] = useState(null)
+  const [flashVisible, setFlashVisible] = useState(false)
   const [photos, setPhotos] = useState([])
   const [sessionActive, setSessionActive] = useState(false)
   const [completed, setCompleted] = useState(false)
@@ -107,10 +112,19 @@ function CapturePage({ filter, stripDesign, onBack }) {
       ]
       photosRef.current = nextPhotos
       setPhotos(nextPhotos)
+      setFlashVisible(true)
+      window.clearTimeout(flashTimeoutRef.current)
+      flashTimeoutRef.current = window.setTimeout(() => {
+        setFlashVisible(false)
+        flashTimeoutRef.current = null
+      }, FLASH_DURATION_MS)
 
       if (nextPhotos.length === PHOTO_COUNT) {
-        setCompleted(true)
-        setSessionActive(false)
+        completionTimeoutRef.current = window.setTimeout(() => {
+          setCompleted(true)
+          setSessionActive(false)
+          completionTimeoutRef.current = null
+        }, COMPLETION_DELAY_MS)
         return
       }
 
@@ -172,6 +186,8 @@ function CapturePage({ filter, stripDesign, onBack }) {
       isMounted = false
       window.clearTimeout(requestId)
       window.clearTimeout(nextShotTimeoutRef.current)
+      window.clearTimeout(flashTimeoutRef.current)
+      window.clearTimeout(completionTimeoutRef.current)
       streamRef.current?.getTracks().forEach((track) => track.stop())
       streamRef.current = null
       if (videoRef.current) videoRef.current.srcObject = null
@@ -202,10 +218,13 @@ function CapturePage({ filter, stripDesign, onBack }) {
     if (cameraStatus !== 'ready' || sessionActive) return
 
     window.clearTimeout(nextShotTimeoutRef.current)
+    window.clearTimeout(flashTimeoutRef.current)
+    window.clearTimeout(completionTimeoutRef.current)
     photosRef.current = []
     setPhotos([])
     setCaptureError('')
     setDownloadError('')
+    setFlashVisible(false)
     setCompleted(false)
     setSessionActive(true)
     startNextShot()
@@ -213,10 +232,13 @@ function CapturePage({ filter, stripDesign, onBack }) {
 
   function retakePhotos() {
     window.clearTimeout(nextShotTimeoutRef.current)
+    window.clearTimeout(flashTimeoutRef.current)
+    window.clearTimeout(completionTimeoutRef.current)
     photosRef.current = []
     setPhotos([])
     setCaptureError('')
     setDownloadError('')
+    setFlashVisible(false)
     setCompleted(false)
     setSessionActive(false)
     setCountdown(null)
@@ -295,6 +317,7 @@ function CapturePage({ filter, stripDesign, onBack }) {
         countdown={sessionActive ? countdown : null}
         filter={filter}
         hidden={isComplete}
+        flashVisible={flashVisible}
       />
       {isComplete && (
         <CapturedPhotoStrip photos={photos} design={stripDesign} />
