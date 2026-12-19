@@ -1,6 +1,6 @@
 import WelcomePortrait from '../components/WelcomePortrait.jsx'
 
-function HomePage() {
+function HomePage({ onReady }) {
   return (
     <main className="home-page" aria-labelledby="home-title">
       <section className="welcome-section">
@@ -10,7 +10,11 @@ function HomePage() {
           <br />
           I’m Cams—ready to strike a pose?
         </h1>
-        <button className="welcome-section__button" type="button">
+        <button
+          className="welcome-section__button"
+          type="button"
+          onClick={onReady}
+        >
           ready!
         </button>
       </section>
