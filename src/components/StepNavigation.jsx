@@ -4,7 +4,7 @@ function StepNavigation({ onBack, onNext }) {
   return (
     <nav className="step-navigation" aria-label="Photobooth setup">
       <button
-        className="step-navigation__button"
+        className="button step-navigation__button"
         type="button"
         onClick={onBack}
       >
@@ -12,7 +12,7 @@ function StepNavigation({ onBack, onNext }) {
         <span>back</span>
       </button>
       <button
-        className="step-navigation__button"
+        className="button step-navigation__button"
         type="button"
         onClick={onNext}
       >

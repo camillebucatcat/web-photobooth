@@ -19,7 +19,7 @@ function CaptureControls({
         aria-label="Captured photo actions"
       >
         <button
-          className="capture-controls__button capture-controls__button--download"
+          className="button capture-controls__button capture-controls__button--download"
           type="button"
           onClick={onDownload}
         >
@@ -27,7 +27,7 @@ function CaptureControls({
           <DownloadSimple size={20} weight="regular" aria-hidden="true" />
         </button>
         <button
-          className="capture-controls__button capture-controls__button--retake"
+          className="button capture-controls__button capture-controls__button--retake"
           type="button"
           onClick={onRetake}
         >
@@ -41,7 +41,7 @@ function CaptureControls({
   return (
     <nav className="capture-controls" aria-label="Photo capture">
       <button
-        className="capture-controls__button"
+        className="button capture-controls__button"
         type="button"
         onClick={onBack}
       >
@@ -49,7 +49,7 @@ function CaptureControls({
         <span>back</span>
       </button>
       <button
-        className="capture-controls__button"
+        className="button capture-controls__button"
         type="button"
         onClick={onStart}
         disabled={disabled}

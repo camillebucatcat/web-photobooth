@@ -11,7 +11,7 @@ function HomePage({ onReady }) {
           I’m Cams—ready to strike a pose?
         </h1>
         <button
-          className="welcome-section__button"
+          className="button welcome-section__button"
           type="button"
           onClick={onReady}
         >

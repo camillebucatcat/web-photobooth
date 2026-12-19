@@ -3,7 +3,7 @@ import filterPhoto from '../assets/filter-photo.jpg'
 function FilterOption({ label, filter, selected, onSelect }) {
   return (
     <button
-      className={`filter-option${selected ? ' filter-option--selected' : ''}`}
+      className={`button filter-option${selected ? ' filter-option--selected' : ''}`}
       type="button"
       aria-label={label}
       aria-pressed={selected}

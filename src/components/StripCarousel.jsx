@@ -20,7 +20,7 @@ function StripCarousel({ selectedDesign, onSelectDesign }) {
   return (
     <div className="strip-carousel" role="group" aria-label="Strip designs">
       <button
-        className="strip-carousel__arrow"
+        className="button button--icon strip-carousel__arrow"
         type="button"
         aria-label="Previous strip design"
         onClick={showPreviousDesign}
@@ -36,7 +36,7 @@ function StripCarousel({ selectedDesign, onSelectDesign }) {
         />
       </div>
       <button
-        className="strip-carousel__arrow"
+        className="button button--icon strip-carousel__arrow"
         type="button"
         aria-label="Next strip design"
         onClick={showNextDesign}
