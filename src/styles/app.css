@@ -50,24 +50,7 @@
   width: 6.25rem;
   height: 8.125rem;
   flex: 0 0 auto;
-}
-
-.welcome-portrait__lines {
-  fill: none;
-  stroke: var(--color-outline);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.4;
-}
-
-.welcome-portrait__eye {
-  fill: var(--color-ink);
-  stroke: none;
-}
-
-.welcome-portrait__cheek {
-  fill: var(--color-cheek);
-  stroke: none;
+  object-fit: contain;
 }
 
 .welcome-section__message {
