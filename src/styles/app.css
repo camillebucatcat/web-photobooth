@@ -1,0 +1,127 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  width: min(100% - 3rem, var(--content-width));
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+}
+
+.site-header {
+  min-height: 5.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.site-brand__mark {
+  display: grid;
+  width: 2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.7rem;
+  color: #fff;
+  background: var(--color-accent);
+  font-size: 0.85rem;
+}
+
+.site-header__status {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.home-page {
+  display: grid;
+  width: min(100% - 3rem, var(--content-width));
+  flex: 1;
+  place-items: center;
+  margin-inline: auto;
+  padding-block: 5rem;
+}
+
+.welcome-card {
+  width: min(100%, 46rem);
+  padding: clamp(2rem, 7vw, 5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: 0 1.5rem 4rem rgb(50 37 29 / 6%);
+  text-align: center;
+}
+
+.welcome-card__eyebrow {
+  margin: 0 0 1rem;
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.welcome-card h1 {
+  max-width: 12ch;
+  margin: 0 auto;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+
+.welcome-card__description {
+  max-width: 33rem;
+  margin: 1.5rem auto 0;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.site-footer {
+  min-height: 5rem;
+  justify-content: center;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .site-header,
+  .site-footer,
+  .home-page {
+    width: min(100% - 2rem, var(--content-width));
+  }
+
+  .site-header {
+    min-height: 4.5rem;
+  }
+
+  .site-header__status {
+    font-size: 0.75rem;
+  }
+
+  .home-page {
+    padding-block: 2.5rem;
+  }
+
+  .welcome-card {
+    border-radius: 1.15rem;
+  }
+}
