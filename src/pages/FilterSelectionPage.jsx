@@ -14,7 +14,10 @@ function FilterSelectionPage({
   onNext,
 }) {
   return (
-    <main className="filter-selection" aria-labelledby="filter-selection-title">
+    <main
+      className="filter-selection-content"
+      aria-labelledby="filter-selection-title"
+    >
       <h1 className="filter-selection__title" id="filter-selection-title">
         add a touch of magic to your photos
       </h1>

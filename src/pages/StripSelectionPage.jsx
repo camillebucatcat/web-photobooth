@@ -9,7 +9,7 @@ function StripSelectionPage({
 }) {
   return (
     <main
-      className="filter-selection filter-selection--strip"
+      className="filter-selection-content filter-selection-content--strip"
       aria-labelledby="strip-selection-title"
     >
       <h1 className="strip-selection__title" id="strip-selection-title">
