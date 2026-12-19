@@ -4,7 +4,7 @@
 
 .site-header {
   position: absolute;
-  inset: 2.25rem 0 auto;
+  inset: 1.75rem 0 auto;
   display: flex;
   justify-content: center;
 }
@@ -105,7 +105,7 @@
   margin-top: 0.875rem;
 }
 
-.filter-selection-content {
+.content-wrapper {
   display: flex;
   min-height: 100vh;
   align-items: center;
@@ -296,22 +296,8 @@
   margin-top: 3.8125rem;
 }
 
-.capture-controls__button {
-  width: 4.8125rem;
-  padding: 0 0.5rem;
-  font-size: 0.75rem;
-}
-
 .capture-controls--complete {
   margin-top: 1.4375rem;
-}
-
-.capture-controls__button--download {
-  width: 7.25rem;
-}
-
-.capture-controls__button--retake {
-  width: 6.25rem;
 }
 
 .captured-result {
@@ -393,7 +379,7 @@
     max-width: 21rem;
   }
 
-  .filter-selection-content {
+  .content-wrapper{
     padding-block-start: 7rem;
     padding-inline: 0.75rem;
   }

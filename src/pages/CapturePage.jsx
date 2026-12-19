@@ -300,7 +300,7 @@ function CapturePage({ filter, stripDesign, onBack }) {
 
   return (
     <main
-      className={`filter-selection-content filter-selection-content--capture${
+      className={`content-wrapper filter-selection-content--capture${
         isComplete ? ' filter-selection-content--complete' : ''
       }`}
       aria-labelledby={isComplete ? undefined : 'capture-title'}

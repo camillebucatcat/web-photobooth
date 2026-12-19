@@ -15,7 +15,7 @@ function FilterSelectionPage({
 }) {
   return (
     <main
-      className="filter-selection-content"
+      className="content-wrapper"
       aria-labelledby="filter-selection-title"
     >
       <h1 className="filter-selection__title" id="filter-selection-title">
