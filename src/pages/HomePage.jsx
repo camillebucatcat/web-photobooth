@@ -1,13 +1,18 @@
+import WelcomePortrait from '../components/WelcomePortrait.jsx'
+
 function HomePage() {
   return (
     <main className="home-page" aria-labelledby="home-title">
-      <section className="welcome-card">
-        <p className="welcome-card__eyebrow">React + Vite</p>
-        <h1 id="home-title">Your next idea starts here.</h1>
-        <p className="welcome-card__description">
-          A simple, responsive foundation—ready for the features you want to
-          build.
-        </p>
+      <section className="welcome-section">
+        <WelcomePortrait />
+        <h1 className="welcome-section__message" id="home-title">
+          Welcome to my studio!
+          <br />
+          I’m Cams—ready to strike a pose?
+        </h1>
+        <button className="welcome-section__button" type="button">
+          ready!
+        </button>
       </section>
     </main>
   )
