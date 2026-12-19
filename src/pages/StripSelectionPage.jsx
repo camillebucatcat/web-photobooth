@@ -1,14 +1,22 @@
 import StepNavigation from '../components/StepNavigation.jsx'
 import StripCarousel from '../components/StripCarousel.jsx'
 
-function StripSelectionPage({ onBack }) {
+function StripSelectionPage({
+  selectedStrip,
+  onSelectStrip,
+  onBack,
+  onNext,
+}) {
   return (
     <main className="strip-selection" aria-labelledby="strip-selection-title">
       <h1 className="strip-selection__title" id="strip-selection-title">
         choose your layout
       </h1>
-      <StripCarousel />
-      <StepNavigation onBack={onBack} />
+      <StripCarousel
+        selectedDesign={selectedStrip}
+        onSelectDesign={onSelectStrip}
+      />
+      <StepNavigation onBack={onBack} onNext={onNext} />
     </main>
   )
 }

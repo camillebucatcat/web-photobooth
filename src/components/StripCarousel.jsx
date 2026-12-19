@@ -1,27 +1,20 @@
-import { useState } from 'react'
 import { CaretLeft, CaretRight } from '@phosphor-icons/react'
-import blackStrip from '../assets/strips/black-strip.png'
-import darkFrames from '../assets/strips/dark-frames.png'
-import lightFrames from '../assets/strips/light-frames.png'
-import pinkBows from '../assets/strips/pink-bows.png'
+import { STRIP_DESIGNS } from '../utils/stripDesigns.js'
 
-const stripDesigns = [
-  { id: 'black-strip', name: 'Black strip', image: blackStrip },
-  { id: 'pink-bows', name: 'Pink bows', image: pinkBows },
-  { id: 'dark-frames', name: 'Dark frames', image: darkFrames },
-  { id: 'light-frames', name: 'Light frames', image: lightFrames },
-]
-
-function StripCarousel() {
-  const [selectedIndex, setSelectedIndex] = useState(0)
-  const selectedDesign = stripDesigns[selectedIndex]
+function StripCarousel({ selectedDesign, onSelectDesign }) {
+  const selectedIndex = STRIP_DESIGNS.findIndex(
+    (design) => design.id === selectedDesign.id,
+  )
 
   function showPreviousDesign() {
-    setSelectedIndex((index) => (index - 1 + stripDesigns.length) % stripDesigns.length)
+    const previousIndex =
+      (selectedIndex - 1 + STRIP_DESIGNS.length) % STRIP_DESIGNS.length
+    onSelectDesign(STRIP_DESIGNS[previousIndex])
   }
 
   function showNextDesign() {
-    setSelectedIndex((index) => (index + 1) % stripDesigns.length)
+    const nextIndex = (selectedIndex + 1) % STRIP_DESIGNS.length
+    onSelectDesign(STRIP_DESIGNS[nextIndex])
   }
 
   return (

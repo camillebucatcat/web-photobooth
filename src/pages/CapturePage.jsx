@@ -1,0 +1,319 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import CameraPreview from '../components/CameraPreview.jsx'
+import CaptureControls from '../components/CaptureControls.jsx'
+import CapturedPhotoStrip from '../components/CapturedPhotoStrip.jsx'
+import { STRIP_PHOTO_SLOTS, STRIP_SIZE } from '../utils/stripDesigns.js'
+
+const COUNTDOWN_SECONDS = 5
+const PHOTO_COUNT = 4
+
+const photoFilters = {
+  none: 'none',
+  'black-and-white': 'grayscale(1)',
+  sepia: 'sepia(1)',
+}
+
+function getCameraErrorMessage(error) {
+  switch (error?.name) {
+    case 'NotAllowedError':
+    case 'PermissionDeniedError':
+      return 'Camera access was denied. Allow camera access and try again.'
+    case 'NotFoundError':
+    case 'DevicesNotFoundError':
+      return 'No camera was found on this device.'
+    case 'NotReadableError':
+    case 'TrackStartError':
+      return 'The camera is already in use by another application.'
+    default:
+      return 'Unable to access the camera. Check the camera and browser permissions.'
+  }
+}
+
+function loadImage(source, errorMessage) {
+  return new Promise((resolve, reject) => {
+    const image = new Image()
+    image.onload = () => resolve(image)
+    image.onerror = () => reject(new Error(errorMessage))
+    image.src = source
+  })
+}
+
+function drawImageCover(context, image, slot) {
+  const scale = Math.max(slot.width / image.width, slot.height / image.height)
+  const sourceWidth = slot.width / scale
+  const sourceHeight = slot.height / scale
+  const sourceX = (image.width - sourceWidth) / 2
+  const sourceY = (image.height - sourceHeight) / 2
+
+  context.drawImage(
+    image,
+    sourceX,
+    sourceY,
+    sourceWidth,
+    sourceHeight,
+    slot.left,
+    slot.top,
+    slot.width,
+    slot.height,
+  )
+}
+
+function CapturePage({ filter, stripDesign, onBack }) {
+  const videoRef = useRef(null)
+  const streamRef = useRef(null)
+  const photosRef = useRef([])
+  const countdownDeadlineRef = useRef(0)
+  const nextShotTimeoutRef = useRef(null)
+  const [cameraStatus, setCameraStatus] = useState('loading')
+  const [cameraError, setCameraError] = useState('')
+  const [captureError, setCaptureError] = useState('')
+  const [downloadError, setDownloadError] = useState('')
+  const [countdown, setCountdown] = useState(null)
+  const [photos, setPhotos] = useState([])
+  const [sessionActive, setSessionActive] = useState(false)
+  const [completed, setCompleted] = useState(false)
+
+  const startNextShot = useCallback(() => {
+    countdownDeadlineRef.current = Date.now() + COUNTDOWN_SECONDS * 1000
+    setCountdown(COUNTDOWN_SECONDS)
+  }, [])
+
+  const capturePhoto = useCallback(() => {
+    const video = videoRef.current
+    if (!video || video.videoWidth === 0 || video.videoHeight === 0) {
+      setCaptureError('The camera is not ready. Please try again.')
+      setSessionActive(false)
+      return
+    }
+
+    try {
+      const canvas = document.createElement('canvas')
+      canvas.width = video.videoWidth
+      canvas.height = video.videoHeight
+      const context = canvas.getContext('2d')
+
+      if (!context) {
+        setCaptureError('Unable to capture a photo. Please try again.')
+        setSessionActive(false)
+        return
+      }
+
+      context.filter = photoFilters[filter] ?? 'none'
+      context.drawImage(video, 0, 0, canvas.width, canvas.height)
+
+      const nextPhotos = [
+        ...photosRef.current,
+        canvas.toDataURL('image/jpeg', 0.92),
+      ]
+      photosRef.current = nextPhotos
+      setPhotos(nextPhotos)
+
+      if (nextPhotos.length === PHOTO_COUNT) {
+        setCompleted(true)
+        setSessionActive(false)
+        return
+      }
+
+      nextShotTimeoutRef.current = window.setTimeout(startNextShot, 750)
+    } catch (error) {
+      setCaptureError('Unable to capture a photo. Please try again.')
+      setSessionActive(false)
+      console.error('Photo capture failed:', error)
+    }
+  }, [filter, startNextShot])
+
+  useEffect(() => {
+    let isMounted = true
+
+    async function requestCamera() {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setCameraError('Camera access is not available in this browser.')
+        setCameraStatus('error')
+        return
+      }
+
+      let stream
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'user' } },
+          audio: false,
+        })
+
+        if (!isMounted) {
+          stream.getTracks().forEach((track) => track.stop())
+          return
+        }
+
+        streamRef.current = stream
+        const video = videoRef.current
+        if (!video) {
+          throw new Error('The camera preview is unavailable.')
+        }
+
+        video.srcObject = stream
+        await video.play()
+        if (isMounted) setCameraStatus('ready')
+      } catch (error) {
+        stream?.getTracks().forEach((track) => track.stop())
+        streamRef.current = null
+        if (videoRef.current) videoRef.current.srcObject = null
+        if (isMounted) {
+          setCameraError(getCameraErrorMessage(error))
+          setCameraStatus('error')
+        }
+      }
+    }
+
+    const requestId = window.setTimeout(() => {
+      if (isMounted) void requestCamera()
+    }, 0)
+
+    return () => {
+      isMounted = false
+      window.clearTimeout(requestId)
+      window.clearTimeout(nextShotTimeoutRef.current)
+      streamRef.current?.getTracks().forEach((track) => track.stop())
+      streamRef.current = null
+      if (videoRef.current) videoRef.current.srcObject = null
+    }
+  }, [])
+
+  useEffect(() => {
+    if (countdown === null) return undefined
+
+    const timerId = window.setInterval(() => {
+      const secondsLeft = Math.ceil(
+        (countdownDeadlineRef.current - Date.now()) / 1000,
+      )
+
+      if (secondsLeft <= 0) {
+        window.clearInterval(timerId)
+        setCountdown(null)
+        capturePhoto()
+      } else {
+        setCountdown(secondsLeft)
+      }
+    }, 50)
+
+    return () => window.clearInterval(timerId)
+  }, [countdown, capturePhoto])
+
+  function startSession() {
+    if (cameraStatus !== 'ready' || sessionActive) return
+
+    window.clearTimeout(nextShotTimeoutRef.current)
+    photosRef.current = []
+    setPhotos([])
+    setCaptureError('')
+    setDownloadError('')
+    setCompleted(false)
+    setSessionActive(true)
+    startNextShot()
+  }
+
+  function retakePhotos() {
+    window.clearTimeout(nextShotTimeoutRef.current)
+    photosRef.current = []
+    setPhotos([])
+    setCaptureError('')
+    setDownloadError('')
+    setCompleted(false)
+    setSessionActive(false)
+    setCountdown(null)
+  }
+
+  async function downloadPhotoStrip() {
+    setDownloadError('')
+
+    try {
+      const [images, designImage] = await Promise.all([
+        Promise.all(
+          photos.map((source) =>
+            loadImage(source, 'A captured photo could not be loaded.'),
+          ),
+        ),
+        loadImage(stripDesign.image, 'The selected strip design could not be loaded.'),
+      ])
+      const canvas = document.createElement('canvas')
+      canvas.width = STRIP_SIZE.width
+      canvas.height = STRIP_SIZE.height
+      const context = canvas.getContext('2d')
+
+      if (!context) {
+        throw new Error('The photo strip could not be prepared.')
+      }
+
+      images.forEach((image, index) => {
+        drawImageCover(context, image, STRIP_PHOTO_SLOTS[index])
+      })
+      context.drawImage(
+        designImage,
+        0,
+        0,
+        STRIP_SIZE.width,
+        STRIP_SIZE.height,
+      )
+
+      const blob = await new Promise((resolve) => {
+        canvas.toBlob(resolve, 'image/png')
+      })
+
+      if (!blob) {
+        throw new Error('The photo strip could not be downloaded.')
+      }
+
+      const downloadUrl = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = downloadUrl
+      link.download = 'cams-studio-photo-strip.png'
+      link.click()
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000)
+    } catch (error) {
+      setDownloadError('Unable to download the photo strip. Please try again.')
+      console.error('Photo strip download failed:', error)
+    }
+  }
+
+  const isComplete = photos.length === PHOTO_COUNT && completed
+
+  return (
+    <main
+      className={`capture-page${isComplete ? ' capture-page--complete' : ''}`}
+      aria-labelledby={isComplete ? undefined : 'capture-title'}
+      aria-label={isComplete ? 'Completed photo strip' : undefined}
+    >
+      {!isComplete && (
+        <h1 className="capture-page__title" id="capture-title">
+          ready your perfect smile :)
+        </h1>
+      )}
+      <CameraPreview
+        videoRef={videoRef}
+        cameraStatus={cameraStatus}
+        cameraError={cameraError}
+        captureError={captureError}
+        countdown={sessionActive ? countdown : null}
+        filter={filter}
+        hidden={isComplete}
+      />
+      {isComplete && (
+        <CapturedPhotoStrip photos={photos} design={stripDesign} />
+      )}
+      {isComplete && downloadError && (
+        <p className="capture-page__download-error" role="alert">
+          {downloadError}
+        </p>
+      )}
+      <CaptureControls
+        complete={isComplete}
+        onBack={onBack}
+        onDownload={downloadPhotoStrip}
+        onRetake={retakePhotos}
+        onStart={startSession}
+        disabled={cameraStatus !== 'ready' || sessionActive}
+      />
+    </main>
+  )
+}
+
+export default CapturePage

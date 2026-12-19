@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react'
 
-function StepNavigation({ onBack }) {
+function StepNavigation({ onBack, onNext }) {
   return (
     <nav className="step-navigation" aria-label="Photobooth setup">
       <button
@@ -11,7 +11,11 @@ function StepNavigation({ onBack }) {
         <ArrowLeft size={20} weight="regular" aria-hidden="true" />
         <span>back</span>
       </button>
-      <button className="step-navigation__button" type="button">
+      <button
+        className="step-navigation__button"
+        type="button"
+        onClick={onNext}
+      >
         <span>next</span>
         <ArrowRight size={20} weight="regular" aria-hidden="true" />
       </button>
