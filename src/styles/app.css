@@ -39,7 +39,7 @@
   display: grid;
   min-height: 100vh;
   place-items: center;
-  padding: 1.875rem 1rem 0;
+  padding: 1.875rem 1rem;
 }
 
 .welcome-section {
@@ -394,7 +394,7 @@
   }
 
   .site-brand__camera {
-    width: clamp(1.35rem, 6vw, 1.55rem);
+    width: clamp(1.35rem, 15vw, 4rem);
   }
 
   .welcome-section__message {
@@ -434,7 +434,7 @@
   }
 
   .camera-preview {
-    width: min(14.625rem, 72vw);
+    width: min(32rem, 90vw);
     height: auto;
     aspect-ratio: 234 / 314;
     margin-top: 2rem;
