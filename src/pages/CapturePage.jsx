@@ -20,6 +20,19 @@ const photoFilters = {
   sepia: 'sepia(1)',
 }
 
+function getCameraUnavailableMessage() {
+  const isLocalhost =
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1' ||
+    window.location.hostname === '[::1]'
+
+  if (!window.isSecureContext && !isLocalhost) {
+    return 'Camera access requires HTTPS on mobile devices. Open this site using a trusted HTTPS connection, then allow camera access.'
+  }
+
+  return 'Camera access is not supported in this browser. Try a current version of Safari on iOS or Chrome on Android.'
+}
+
 function getCameraErrorMessage(error) {
   switch (error?.name) {
     case 'NotAllowedError':
@@ -31,6 +44,11 @@ function getCameraErrorMessage(error) {
     case 'NotReadableError':
     case 'TrackStartError':
       return 'The camera is already in use by another application.'
+    case 'OverconstrainedError':
+    case 'ConstraintNotSatisfiedError':
+      return 'The selected camera is unavailable on this device.'
+    case 'SecurityError':
+      return 'Camera access requires HTTPS on mobile devices. Open this site using a trusted HTTPS connection.'
     default:
       return 'Unable to access the camera. Check the camera and browser permissions.'
   }
@@ -74,6 +92,7 @@ function CapturePage({ filter, stripDesign, onBack }) {
   const flashTimeoutRef = useRef(null)
   const completionTimeoutRef = useRef(null)
   const [cameraStatus, setCameraStatus] = useState('loading')
+  const [facingMode, setFacingMode] = useState('user')
   const [cameraError, setCameraError] = useState('')
   const [captureError, setCaptureError] = useState('')
   const [downloadError, setDownloadError] = useState('')
@@ -147,7 +166,7 @@ function CapturePage({ filter, stripDesign, onBack }) {
 
     async function requestCamera() {
       if (!navigator.mediaDevices?.getUserMedia) {
-        setCameraError('Camera access is not available in this browser.')
+        setCameraError(getCameraUnavailableMessage())
         setCameraStatus('error')
         return
       }
@@ -155,7 +174,7 @@ function CapturePage({ filter, stripDesign, onBack }) {
       let stream
       try {
         stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'user' } },
+          video: { facingMode: { ideal: facingMode } },
           audio: false,
         })
 
@@ -198,7 +217,7 @@ function CapturePage({ filter, stripDesign, onBack }) {
       streamRef.current = null
       if (videoRef.current) videoRef.current.srcObject = null
     }
-  }, [])
+  }, [facingMode])
 
   useEffect(() => {
     if (countdown === null) return undefined
@@ -253,6 +272,16 @@ function CapturePage({ filter, stripDesign, onBack }) {
     setCompleted(false)
     setSessionActive(false)
     setCountdown(null)
+  }
+
+  function switchCamera() {
+    if (cameraStatus !== 'ready' || sessionActive) return
+
+    setCameraError('')
+    setCameraStatus('loading')
+    setFacingMode((currentFacingMode) =>
+      currentFacingMode === 'user' ? 'environment' : 'user',
+    )
   }
 
   async function downloadPhotoStrip() {
@@ -331,6 +360,9 @@ function CapturePage({ filter, stripDesign, onBack }) {
         filter={filter}
         hidden={isComplete}
         flashVisible={flashVisible}
+        onSwitchCamera={switchCamera}
+        cameraSwitchDisabled={cameraStatus !== 'ready' || sessionActive}
+        facingMode={facingMode}
       />
       {isComplete && (
         <CapturedPhotoStrip photos={photos} design={stripDesign} />
