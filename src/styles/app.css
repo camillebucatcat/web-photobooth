@@ -115,6 +115,7 @@
   align-items: center;
   flex-direction: column;
   padding: 10rem 1rem 2.875rem;
+  background: url("../assets/background-paper.jpg") center/cover no-repeat;
 }
 
 .strip-selection__title,
