@@ -32,18 +32,23 @@ function CapturedPhotoStrip({ photos, design }) {
           {photos.map((photo, index) => {
             const slot = STRIP_PHOTO_SLOTS[index]
             return (
-              <img
-                className="captured-strip__photo"
+              <div
+                className="captured-strip__photo-slot"
                 key={index}
-                src={photo}
-                alt={`Captured photo ${index + 1}`}
                 style={{
                   left: `${(slot.left / STRIP_SIZE.width) * 100}%`,
                   top: `${(slot.top / STRIP_SIZE.height) * 100}%`,
                   width: `${(slot.width / STRIP_SIZE.width) * 100}%`,
                   height: `${(slot.height / STRIP_SIZE.height) * 100}%`,
                 }}
-              />
+              >
+                <img
+                  className="captured-strip__photo"
+                  src={photo}
+                  alt={`Captured photo ${index + 1}`}
+                  style={{ animationDelay: `${index * 100}ms` }}
+                />
+              </div>
             )
           })}
         </div>
