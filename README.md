@@ -1,3 +1,6 @@
+# Running Project
+https://camillebucatcat.github.io/web-photobooth/
+
 # Web Photobooth
 
 A JavaScript React starter built with Vite. The initial screen is intentionally
