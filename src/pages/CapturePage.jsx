@@ -8,6 +8,7 @@ import {
   playCountdownBeep,
   unlockAudio,
 } from '../utils/soundEffects.js'
+import { applyPhotoFilter } from '../utils/applyPhotoFilter.js'
 
 const COUNTDOWN_SECONDS = 5
 const PHOTO_COUNT = 4
@@ -127,8 +128,8 @@ function CapturePage({ filter, stripDesign, onBack }) {
         return
       }
 
-      context.filter = photoFilters[filter] ?? 'none'
       context.drawImage(video, 0, 0, canvas.width, canvas.height)
+      applyPhotoFilter(context, canvas.width, canvas.height, filter)
 
       const nextPhotos = [
         ...photosRef.current,
