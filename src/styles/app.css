@@ -25,7 +25,7 @@
 
 .site-brand__camera {
   display: block;
-  width: 1.8rem;
+  width: 4rem;
   height: auto;
   flex: 0 0 auto;
   fill: none;
@@ -148,6 +148,7 @@
   height: 34rem;
   aspect-ratio: 507 / 2644;
   background: var(--color-strip-preview);
+  margin: 0 auto;
 }
 
 .strip-carousel__image {
@@ -405,6 +406,11 @@
     padding-inline: 0.75rem;
   }
 
+  .content-wrapper.filter-selection-content--strip {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
   .strip-selection__title,
   .capture-page__title {
     font-size: 1.15rem;
@@ -449,7 +455,10 @@
   }
 
   .strip-carousel {
+    width: max-content;
+    max-width: 100%;
     column-gap: clamp(2.5rem, 15vw, 4.5rem);
+    margin-inline: auto;
   }
 }
 
